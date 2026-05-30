@@ -1,0 +1,369 @@
+/**
+ * Tema escuro neutro (preto/cinza) — Aulas Ao Vivo.
+ * Verde/amarelo/vermelho só em status (aula, pausa, alerta).
+ */
+
+.aulas-tracking,
+.aulas-tracking * {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-status-active: var(--status-active);
+  --color-status-paused: var(--status-paused);
+  --color-status-emergency: var(--status-emergency);
+}
+
+/* Preto fosco (referência painel de aula / Uber dark) */
+.aulas-tracking {
+  --background: #141414;
+  --foreground: #ffffff;
+  --card: #1f1f1f;
+  --card-foreground: #ffffff;
+  --popover: #1f1f1f;
+  --popover-foreground: #ffffff;
+  --primary: #ffffff;
+  --primary-foreground: #141414;
+  --secondary: #262626;
+  --secondary-foreground: #ffffff;
+  --muted: #2a2a2a;
+  --muted-foreground: #a3a3a3;
+  --accent: #ffffff;
+  --accent-foreground: #141414;
+  --destructive: #f87171;
+  --destructive-foreground: #ffffff;
+  --border: #2e2e2e;
+  --input: #1f1f1f;
+  --ring: #404040;
+  --status-active: #4ade80;
+  --status-paused: #fbbf24;
+  --status-emergency: #f87171;
+  --at-map-bg: #0f0f0f;
+  --at-filter-active-bg: #2a2a2a;
+  --at-filter-active-fg: #ffffff;
+  --at-filter-inactive-bg: #161616;
+  --at-filter-inactive-fg: #a0a0a0;
+  --at-filter-inactive-hover-bg: #1e1e1e;
+  --at-filter-inactive-hover-fg: #d4d4d4;
+  --at-filter-badge-active-bg: #0a0a0a;
+  --at-filter-badge-active-fg: #ffffff;
+  --at-filter-badge-inactive-bg: #0f0f0f;
+  --at-filter-badge-inactive-fg: #6b6b6b;
+
+  background: var(--background);
+  color: var(--foreground);
+}
+
+/* Modo claro — alinhado ao DriveOS */
+:root:not(.dark) .aulas-tracking {
+  --background: #f5f7fa;
+  --foreground: #111827;
+  --card: #ffffff;
+  --card-foreground: #111827;
+  --popover: #ffffff;
+  --popover-foreground: #111827;
+  --primary: #111827;
+  --primary-foreground: #ffffff;
+  --secondary: #eef2f7;
+  --secondary-foreground: #111827;
+  --muted: #e5e7eb;
+  --muted-foreground: #6b7280;
+  --accent: #111827;
+  --accent-foreground: #ffffff;
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+  --border: #dbe2ea;
+  --input: #eef2f7;
+  --ring: #9ca3af;
+  --status-active: #22c55e;
+  --status-paused: #eab308;
+  --status-emergency: #ef4444;
+  --at-map-bg: #e8edf3;
+  --at-filter-active-bg: #e5e7eb;
+  --at-filter-active-fg: #111827;
+  --at-filter-inactive-bg: #f0f3f7;
+  --at-filter-inactive-fg: #6b7280;
+  --at-filter-inactive-hover-bg: #e8edf3;
+  --at-filter-inactive-hover-fg: #374151;
+  --at-filter-badge-active-bg: #111827;
+  --at-filter-badge-active-fg: #ffffff;
+  --at-filter-badge-inactive-bg: #eef2f7;
+  --at-filter-badge-inactive-fg: #9ca3af;
+}
+
+.aulas-tracking .bg-background {
+  background-color: var(--background);
+}
+.aulas-tracking .bg-card {
+  background-color: var(--card);
+}
+.aulas-tracking .bg-card\/80 {
+  background-color: color-mix(in srgb, var(--card) 80%, transparent);
+}
+.aulas-tracking .bg-card\/90 {
+  background-color: color-mix(in srgb, var(--card) 90%, transparent);
+}
+.aulas-tracking .bg-secondary {
+  background-color: var(--secondary);
+}
+.aulas-tracking .bg-secondary\/50 {
+  background-color: color-mix(in srgb, var(--secondary) 50%, transparent);
+}
+.aulas-tracking .bg-secondary\/80 {
+  background-color: color-mix(in srgb, var(--secondary) 80%, transparent);
+}
+.aulas-tracking .bg-primary {
+  background-color: var(--primary);
+}
+.aulas-tracking .bg-primary\/10,
+.aulas-tracking .bg-primary\/15,
+.aulas-tracking .bg-primary\/20,
+.aulas-tracking .bg-primary\/5 {
+  background-color: var(--muted);
+}
+.aulas-tracking .bg-muted {
+  background-color: var(--muted);
+}
+.aulas-tracking .bg-foreground {
+  background-color: var(--foreground);
+}
+.aulas-tracking .bg-destructive {
+  background-color: var(--destructive);
+}
+.aulas-tracking .bg-destructive\/10 {
+  background-color: color-mix(in srgb, var(--destructive) 15%, transparent);
+}
+.aulas-tracking .hover\:bg-primary\/10:hover,
+.aulas-tracking .hover\:bg-secondary:hover {
+  background-color: var(--secondary);
+}
+.aulas-tracking .hover\:border-primary\/30:hover {
+  border-color: var(--border);
+}
+.aulas-tracking .text-foreground {
+  color: var(--foreground);
+}
+.aulas-tracking .text-foreground\/80 {
+  color: color-mix(in srgb, var(--foreground) 80%, transparent);
+}
+.aulas-tracking .text-muted-foreground {
+  color: var(--muted-foreground);
+}
+.aulas-tracking .text-primary {
+  color: var(--foreground);
+}
+.aulas-tracking .text-primary-foreground {
+  color: var(--primary-foreground);
+}
+.aulas-tracking .text-destructive {
+  color: var(--destructive);
+}
+.aulas-tracking .text-status-emergency {
+  color: var(--status-emergency);
+}
+.aulas-tracking .text-status-active {
+  color: var(--status-active);
+}
+.aulas-tracking .text-status-paused {
+  color: var(--status-paused);
+}
+.aulas-tracking .border-border {
+  border-color: var(--border);
+}
+.aulas-tracking .border-primary\/20,
+.aulas-tracking .border-primary\/30 {
+  border-color: var(--border);
+}
+.aulas-tracking .border-destructive\/30 {
+  border-color: color-mix(in srgb, var(--destructive) 35%, transparent);
+}
+.aulas-tracking .bg-status-active {
+  background-color: var(--status-active);
+}
+.aulas-tracking .bg-status-paused {
+  background-color: var(--status-paused);
+}
+.aulas-tracking .bg-status-emergency {
+  background-color: var(--status-emergency);
+}
+.aulas-tracking .from-primary {
+  --tw-gradient-from: var(--foreground);
+}
+.aulas-tracking .to-primary\/70 {
+  --tw-gradient-to: color-mix(in srgb, var(--foreground) 70%, transparent);
+}
+.aulas-tracking .glow-green {
+  box-shadow: none;
+}
+.aulas-tracking .bg-gradient-glow {
+  display: none;
+}
+.aulas-tracking .bg-gradient-to-br {
+  background-image: linear-gradient(
+    to bottom right,
+    var(--muted),
+    var(--secondary)
+  );
+}
+.aulas-tracking .focus\:ring-primary\/50:focus {
+  --tw-ring-color: color-mix(in srgb, var(--foreground) 15%, transparent);
+}
+.aulas-tracking .focus\:border-primary\/50:focus {
+  border-color: var(--border);
+}
+
+/* Barra de filtros (pills) */
+.aulas-tracking .at-filter-pill-active {
+  background-color: var(--at-filter-active-bg);
+  color: var(--at-filter-active-fg);
+}
+.aulas-tracking .at-filter-pill-inactive {
+  background-color: var(--at-filter-inactive-bg);
+  color: var(--at-filter-inactive-fg);
+}
+.aulas-tracking .at-filter-pill-inactive:hover {
+  background-color: var(--at-filter-inactive-hover-bg);
+  color: var(--at-filter-inactive-hover-fg);
+}
+.aulas-tracking .at-filter-badge-active {
+  background-color: var(--at-filter-badge-active-bg);
+  color: var(--at-filter-badge-active-fg);
+  font-weight: 600;
+}
+.aulas-tracking .at-filter-badge-inactive {
+  background-color: var(--at-filter-badge-inactive-bg);
+  color: var(--at-filter-badge-inactive-fg);
+  font-weight: 500;
+}
+.aulas-tracking .at-nav-active {
+  background-color: var(--muted);
+  color: var(--foreground);
+}
+.aulas-tracking .at-live-badge {
+  background-color: var(--secondary);
+  border: 1px solid var(--border);
+}
+.aulas-tracking .at-progress-track {
+  background-color: var(--secondary);
+}
+.aulas-tracking .at-progress-fill {
+  background-color: var(--foreground);
+}
+.aulas-tracking .at-ai-card {
+  background-color: var(--secondary);
+  border: 1px solid var(--border);
+}
+
+.aulas-tracking .leaflet-control-attribution,
+.aulas-tracking .leaflet-control-zoom {
+  display: none !important;
+}
+
+.aulas-tracking .leaflet-container {
+  font-family: inherit;
+  background: var(--at-map-bg) !important;
+}
+
+.aulas-tracking .leaflet-popup-close-button {
+  color: var(--muted-foreground) !important;
+}
+
+.aulas-tracking .leaflet-popup-close-button:hover {
+  color: var(--foreground) !important;
+}
+
+.aulas-tracking .leaflet-popup-content-wrapper {
+  background: var(--card) !important;
+  color: var(--foreground) !important;
+  border-radius: 12px !important;
+  border: 1px solid var(--border) !important;
+}
+
+.aulas-tracking .leaflet-popup-tip {
+  background: var(--card) !important;
+  border: 1px solid var(--border) !important;
+}
+
+.aulas-tracking .vehicle-marker {
+  background: transparent !important;
+  border: none !important;
+}
+
+.aulas-tracking .vehicle-marker-inner {
+  display: block;
+  pointer-events: none;
+}
+
+.aulas-tracking .vehicle-marker-rotate {
+  display: block;
+}
+
+.aulas-tracking .vehicle-marker-inner svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.aulas-tracking .vehicle-marker-inner--selected {
+  transform: scale(1.1);
+}
+
+.aulas-tracking .vehicle-marker-alert-ring {
+  position: absolute;
+  inset: -7px;
+  border-radius: 50%;
+  border: 2px solid #ef4444;
+  pointer-events: none;
+  box-sizing: border-box;
+}
+
+.aulas-tracking .vehicle-marker--alert .vehicle-marker-inner svg {
+  animation: vehicle-marker-alert-pulse 0.85s ease-in-out infinite;
+}
+
+/* Alerta: contorno vermelho piscando */
+@keyframes vehicle-marker-alert-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    filter: drop-shadow(0 0 4px rgba(239, 68, 68, 0.5));
+  }
+  50% {
+    opacity: 0.65;
+    filter: drop-shadow(0 0 10px rgba(239, 68, 68, 0.95));
+  }
+}
+
+.aulas-tracking .vehicle-marker--alert {
+  animation: vehicle-marker-alert-pulse 0.9s ease-in-out infinite;
+}
+
+.aulas-tracking .vehicle-marker--alert .vehicle-marker-alert-ring {
+  animation: vehicle-marker-alert-pulse 0.9s ease-in-out infinite;
+}
+
+.aulas-tracking .vehicle-marker-legend-pulse {
+  animation: vehicle-marker-alert-pulse 0.9s ease-in-out infinite;
+}
+
+.aulas-tracking ::-webkit-scrollbar {
+  width: 6px;
+}
+.aulas-tracking ::-webkit-scrollbar-track {
+  background: var(--background);
+}
+.aulas-tracking ::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
+.aulas-tracking ::-webkit-scrollbar-thumb:hover {
+  background: var(--muted-foreground);
+}

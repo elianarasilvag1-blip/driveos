@@ -1,0 +1,138 @@
+/* Paleta: Pilo Black · Electric Green · White · Charcoal · Mid Gray */
+.dashboard-command-center {
+  --ds-pilo-black: #0a0a0a;
+  --ds-electric-green: #d4ff00;
+  --ds-electric-green-hover: #e5ff4d;
+  --ds-electric-green-muted: rgba(212, 255, 0, 0.14);
+  --ds-white: #ffffff;
+  --ds-charcoal: #2a2a2a;
+  --ds-charcoal-deep: #1a1a1a;
+  --ds-mid-gray: #6e6e6e;
+  --ds-text-muted: rgba(255, 255, 255, 0.48);
+
+  --chunky-r: 28px;
+  --chunky-r-lg: 32px;
+  background-color: var(--ds-pilo-black);
+  color: var(--ds-white);
+}
+
+.dashboard-command-center .ds-accent {
+  color: var(--ds-electric-green);
+}
+
+.dashboard-command-center .ds-bg-accent {
+  background-color: var(--ds-electric-green);
+  color: var(--ds-pilo-black);
+}
+
+.dashboard-command-center .ds-bg-accent:hover {
+  background-color: var(--ds-electric-green-hover);
+}
+
+.dashboard-command-center .chunky-card-dark {
+  border-radius: var(--chunky-r-lg);
+  border: 1px solid var(--ds-charcoal);
+  background: var(--ds-charcoal-deep);
+}
+
+.dashboard-command-center .chunky-card-light {
+  border-radius: var(--chunky-r);
+  background: var(--ds-white);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.06);
+}
+
+.dashboard-command-center .chunky-display {
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.dashboard-command-center .chunky-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ds-mid-gray);
+}
+
+.dashboard-command-center .chunky-pill {
+  border-radius: 9999px;
+  font-weight: 700;
+  padding: 0.625rem 1.25rem;
+}
+
+.dashboard-command-center .live-mini-map-shell {
+  background: var(--ds-pilo-black);
+  min-height: 240px;
+  border-radius: var(--chunky-r);
+}
+
+.dashboard-command-center .live-mini-map-shell .leaflet-container {
+  background: var(--ds-pilo-black) !important;
+  font-family: inherit;
+  border-radius: var(--chunky-r);
+}
+
+.dashboard-command-center .live-mini-map-marker {
+  background: transparent !important;
+  border: none !important;
+}
+
+.dashboard-command-center .live-mini-map-dot {
+  display: block;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: var(--ds-electric-green);
+  box-shadow:
+    0 0 0 4px rgba(212, 255, 0, 0.35),
+    0 0 16px rgba(212, 255, 0, 0.55);
+  animation: dashboard-live-dot-pulse 1.4s ease-in-out infinite;
+}
+
+/* Coluna direita — folha branca estilo bottom sheet Pilo */
+.dashboard-command-center .ds-bottom-sheet {
+  border-radius: 32px;
+  background: var(--ds-white);
+  padding: 1.25rem;
+  box-shadow: 0 -8px 40px rgba(0, 0, 0, 0.35);
+}
+
+@media (min-width: 1280px) {
+  .dashboard-command-center .ds-bottom-sheet {
+    padding: 1.5rem;
+  }
+}
+
+/* Pill preta com CTA branco (Live Track) */
+.dashboard-command-center .ds-pilo-pill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border-radius: 9999px;
+  background: #000;
+  padding: 0.75rem 0.75rem 0.75rem 1.25rem;
+}
+
+.dashboard-command-center .ds-pilo-pill-cta {
+  flex-shrink: 0;
+  border-radius: 9999px;
+  background: var(--ds-white);
+  padding: 0.5rem 1rem;
+  font-size: 11px;
+  font-weight: 800;
+  color: #000;
+}
+
+@keyframes dashboard-live-dot-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.12);
+    opacity: 0.88;
+  }
+}

@@ -1,0 +1,424 @@
+/* Tokens compartilhados (portal do modal incluído) */
+.agenda-shell,
+.agenda-dialog {
+  --agenda-accent: #d4ff00;
+  --agenda-accent-hover: #e5ff4d;
+  --agenda-on-accent: #0a0a0a;
+  --agenda-red: #ea4335;
+
+  --agenda-bg: var(--card);
+  --agenda-fg: var(--card-foreground);
+  --agenda-muted: var(--muted-foreground);
+  --agenda-border: var(--border);
+  --agenda-hover: var(--accent);
+  --agenda-input-bg: var(--background);
+  --agenda-muted-surface: var(--muted);
+  --agenda-elevated: var(--surface-elevated);
+
+  --agenda-accent-muted: color-mix(in srgb, var(--agenda-accent) 20%, var(--agenda-bg));
+  --agenda-accent-soft: color-mix(in srgb, var(--agenda-accent) 34%, var(--agenda-bg));
+  --agenda-accent-ink: #4a5500;
+  --agenda-today-bg: color-mix(in srgb, var(--agenda-accent) 10%, var(--agenda-bg));
+  --agenda-focus-ring: color-mix(in srgb, var(--agenda-accent) 38%, transparent);
+  --agenda-now-ring: var(--agenda-bg);
+  --agenda-block-a: var(--muted);
+  --agenda-block-b: color-mix(in srgb, var(--muted) 88%, var(--border));
+  --agenda-shadow: var(--shadow-md);
+}
+
+.dark .agenda-shell,
+.dark .agenda-dialog {
+  --agenda-accent: #d4ff00;
+  --agenda-accent-hover: #e5ff4d;
+  --agenda-on-accent: #0a0a0a;
+  --agenda-accent-ink: #e8ff66;
+  --agenda-bg: var(--background);
+  --agenda-fg: var(--foreground);
+  --agenda-muted: oklch(0.78 0.02 250);
+  --agenda-border: var(--border-strong);
+  --agenda-hover: var(--accent);
+  --agenda-input-bg: var(--surface-elevated);
+  --agenda-muted-surface: var(--secondary);
+  --agenda-accent-muted: color-mix(in srgb, var(--agenda-accent) 18%, var(--agenda-bg));
+  --agenda-accent-soft: color-mix(in srgb, var(--agenda-accent) 28%, var(--agenda-bg));
+  --agenda-today-bg: color-mix(in srgb, var(--agenda-accent) 14%, var(--agenda-bg));
+  --agenda-focus-ring: color-mix(in srgb, var(--agenda-accent) 50%, transparent);
+  --agenda-block-a: oklch(0.32 0.022 250);
+  --agenda-block-b: oklch(0.24 0.02 250);
+  --agenda-block-opacity: 0.9;
+  --agenda-toolbar-bg: color-mix(in srgb, var(--agenda-bg) 88%, var(--surface-elevated));
+}
+
+.agenda-shell {
+  background: var(--agenda-bg);
+  color: var(--agenda-fg);
+  min-height: calc(100vh - 0px);
+}
+
+.agenda-shell--month {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  flex: 1;
+  overflow: hidden;
+}
+
+.agenda-month-body {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+}
+
+.agenda-month {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+}
+
+.agenda-month-header {
+  display: grid;
+  flex-shrink: 0;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.agenda-month-grid {
+  display: grid;
+  min-height: 0;
+  flex: 1;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.agenda-month-cell {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.agenda-month-cell-inner {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.agenda-month-events {
+  min-height: 0;
+  flex: 1;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.agenda-dialog {
+  background: var(--agenda-bg);
+  color: var(--agenda-fg);
+  border-color: var(--agenda-border);
+}
+
+.agenda-fg {
+  color: var(--agenda-fg);
+}
+
+.agenda-muted {
+  color: var(--agenda-muted);
+}
+
+.agenda-label {
+  color: var(--agenda-muted);
+}
+
+.agenda-border {
+  border-color: var(--agenda-border);
+}
+
+.agenda-border-b {
+  border-bottom: 1px solid var(--agenda-border);
+}
+
+.agenda-border-t {
+  border-top: 1px solid var(--agenda-border);
+}
+
+.agenda-border-r {
+  border-right: 1px solid var(--agenda-border);
+}
+
+.agenda-toolbar {
+  border-bottom: 1px solid var(--agenda-border);
+  background: var(--agenda-toolbar-bg, color-mix(in srgb, var(--agenda-bg) 92%, transparent));
+  backdrop-filter: blur(8px);
+}
+
+.agenda-hover:hover {
+  background: var(--agenda-hover);
+}
+
+.agenda-pill-inactive {
+  background: var(--agenda-muted-surface);
+  color: var(--agenda-fg);
+}
+
+.agenda-input-wrap {
+  background: var(--agenda-input-bg);
+  border-color: var(--agenda-border);
+}
+
+.agenda-input-wrap--focus {
+  border-color: var(--agenda-accent);
+  box-shadow: 0 0 0 2px var(--agenda-focus-ring);
+}
+
+.agenda-input {
+  background: transparent;
+  color: var(--agenda-fg);
+}
+
+.agenda-input::placeholder {
+  color: var(--agenda-muted);
+}
+
+.agenda-search-input {
+  box-shadow: var(--shadow-sm);
+  background: var(--agenda-muted-surface);
+  border-color: var(--agenda-border);
+  color: var(--agenda-fg);
+}
+
+.agenda-search-input:focus {
+  border-color: var(--agenda-accent) !important;
+  background: var(--agenda-input-bg) !important;
+  box-shadow: 0 0 0 2px var(--agenda-focus-ring);
+}
+
+.agenda-search-input::placeholder {
+  color: var(--agenda-muted);
+}
+
+.agenda-dropdown {
+  border: 1px solid var(--agenda-border);
+  background: var(--agenda-bg);
+  box-shadow: var(--agenda-shadow);
+}
+
+.agenda-now-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 9999px;
+  background: var(--agenda-red);
+  margin-left: -6px;
+  box-shadow: 0 0 0 3px var(--agenda-now-ring);
+}
+
+.agenda-now-bar {
+  background: var(--agenda-red);
+  border-radius: 2px;
+}
+
+.agenda-lesson-live {
+  box-shadow:
+    0 0 0 2px color-mix(in srgb, var(--agenda-red) 40%, transparent),
+    0 8px 24px var(--agenda-focus-ring);
+}
+
+.agenda-block-pattern {
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--agenda-block-a),
+    var(--agenda-block-a) 8px,
+    var(--agenda-block-b) 8px,
+    var(--agenda-block-b) 16px
+  );
+  opacity: var(--agenda-block-opacity, 0.65);
+  z-index: 1;
+}
+
+.agenda-block-pattern--lunch {
+  opacity: calc(var(--agenda-block-opacity, 0.65) * 0.75);
+}
+
+.agenda-grid-line {
+  border-color: var(--agenda-border);
+}
+
+.dark .agenda-today-column {
+  background: var(--agenda-today-bg);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--agenda-accent) 22%, transparent);
+}
+
+.dark .agenda-month-cell--today {
+  background: var(--agenda-today-bg);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--agenda-accent) 22%, transparent);
+}
+
+.dark .agenda-month-cell--muted {
+  background: color-mix(in srgb, var(--agenda-muted-surface) 80%, var(--agenda-bg));
+}
+
+.dark .agenda-chip-active {
+  background: var(--agenda-accent-muted);
+  color: var(--agenda-accent-ink);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--agenda-accent) 45%, transparent);
+}
+
+.dark .agenda-lesson-card-text {
+  color: var(--foreground);
+}
+
+.dark .agenda-lesson-card-muted {
+  color: oklch(0.82 0.02 250);
+}
+
+.dark .agenda-time-label {
+  color: oklch(0.8 0.02 250);
+  font-weight: 500;
+}
+
+.agenda-day-today .agenda-day-num {
+  background: var(--agenda-accent);
+  color: var(--agenda-on-accent);
+}
+
+.agenda-chip {
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.agenda-chip:hover {
+  transform: translateY(-1px);
+}
+
+.agenda-chip-active {
+  background: var(--agenda-accent-muted);
+  color: var(--agenda-accent-ink);
+  font-weight: 600;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--agenda-accent) 55%, transparent);
+}
+
+.agenda-month-cell--muted {
+  background: color-mix(in srgb, var(--agenda-muted-surface) 65%, var(--agenda-bg));
+}
+
+.agenda-month-cell--today {
+  background: var(--agenda-today-bg);
+}
+
+.agenda-month-date--today {
+  background: var(--agenda-accent);
+  color: var(--agenda-on-accent);
+}
+
+.agenda-month-summary {
+  background: var(--agenda-accent-muted);
+  color: var(--agenda-accent-ink);
+}
+
+.agenda-month-summary:hover {
+  background: var(--agenda-accent-soft);
+}
+
+.agenda-icon-accent {
+  color: var(--agenda-accent);
+}
+
+.agenda-mode-active {
+  background: var(--agenda-accent-muted);
+  color: var(--agenda-accent-ink);
+}
+
+.agenda-pill-selected {
+  background: var(--agenda-accent);
+  color: var(--agenda-on-accent);
+  font-weight: 600;
+}
+
+.agenda-today-column {
+  background: var(--agenda-today-bg);
+}
+
+.agenda-credits-box {
+  background: var(--agenda-accent-muted);
+  border: 1px solid color-mix(in srgb, var(--agenda-accent) 22%, var(--agenda-border));
+}
+
+.agenda-credits-title {
+  color: var(--agenda-accent-ink);
+  font-weight: 600;
+}
+
+.agenda-btn-primary {
+  background: var(--agenda-accent);
+  color: var(--agenda-on-accent);
+}
+
+.agenda-btn-primary:hover:not(:disabled) {
+  background: var(--agenda-accent-hover);
+}
+
+.agenda-input-accent {
+  border-bottom-color: var(--agenda-accent);
+}
+
+.agenda-hints-box {
+  border: 1px solid var(--agenda-border);
+  background: var(--agenda-muted-surface);
+}
+
+.agenda-hints-title {
+  color: var(--agenda-accent-ink);
+}
+
+.agenda-hints-bullet {
+  color: var(--agenda-accent);
+}
+
+.agenda-avatar {
+  background: var(--agenda-muted-surface);
+  color: var(--agenda-fg);
+}
+
+.agenda-lesson-card-text {
+  color: var(--agenda-fg);
+}
+
+.agenda-lesson-card-muted {
+  color: var(--agenda-muted);
+}
+
+.agenda-shell--bulk .agenda-day-column--bulk {
+  cursor: crosshair;
+}
+
+.agenda-slot-pick {
+  border: 2px solid var(--agenda-accent);
+  background: color-mix(in srgb, var(--agenda-accent) 28%, transparent);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--agenda-accent) 40%, transparent);
+}
+
+.agenda-bulk-bar {
+  position: fixed;
+  bottom: 1.25rem;
+  left: 50%;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  transform: translateX(-50%);
+  border-radius: 9999px;
+  border: 1px solid var(--agenda-border);
+  background: var(--agenda-surface);
+  padding: 0.5rem 0.75rem 0.5rem 1.25rem;
+  box-shadow: 0 12px 40px rgb(0 0 0 / 0.2);
+}
+
+.agenda-bulk-bar-clear {
+  color: var(--agenda-muted);
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.5rem;
+}
+
+.agenda-bulk-bar-clear:hover {
+  color: var(--agenda-fg);
+  background: var(--agenda-muted-surface);
+}
